@@ -1,0 +1,10 @@
+<div class="container">
+  <%= form_with model: @post do |form| %>
+    <div class="m-3">
+      <%= form.text_area :content, class: "form-control", rows: 4 ,placeholder: "いま何してる？" %>
+    </div>
+    <div class="text-center">
+      <%= form.submit "登録", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>
