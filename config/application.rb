@@ -27,5 +27,8 @@ module MiniBlog
     # Railsのタイムゾーンを日本時間に変更
     config.time_zone = "Tokyo"
     config.active_record.default_timezone = :local
+
+    # 日本語メッセージファイルを読込
+    config.i18n.default_locale = :ja
   end
 end

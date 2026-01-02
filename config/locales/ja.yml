@@ -1,0 +1,11 @@
+ja:
+  activerecord:
+    models:
+      post: "投稿"
+    attributes:
+      post:
+        content: "内容"
+  errors:
+    messages:
+      blank: "入力してください"
+      too_long: "%{count}文字以内で入力してください"
