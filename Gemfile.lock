@@ -373,7 +373,7 @@ DEPENDENCIES
   bundler-audit
   cssbundling-rails
   debug
-  haml-rails
+  haml-rails (~> 3.0)
   image_processing (~> 1.2)
   jbuilder
   jsbundling-rails
