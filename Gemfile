@@ -26,8 +26,13 @@ group :development, :test do
   gem "bundler-audit", require: false
   gem "brakeman", require: false
   gem "rubocop-rails-omakase", require: false
+  gem "rspec-rails", "~> 8.0" # rpecのため追加
 end
 
 group :development do
   gem "web-console"
+end
+
+group :test do
+  gem "simplecov", "~> 0.0", require: false # rpecカバレッジ取得のため追加
 end

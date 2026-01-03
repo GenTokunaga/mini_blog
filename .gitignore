@@ -41,3 +41,4 @@
 
 # Rails new資材から追加したものを以下に記述
 .kamal/secrets
+/coverage
