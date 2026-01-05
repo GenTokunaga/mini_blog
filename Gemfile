@@ -20,6 +20,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 gem 'haml-rails', "~> 3.0" # hamlのため追加
+gem 'devise', "~> 4.9" # ユーザー登録のため追加
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
