@@ -6,9 +6,9 @@ class DeviseCreateUsers < ActiveRecord::Migration[8.1]
       ## Database authenticatable
       t.string :email,              null: false, default: ""
       t.string :encrypted_password, null: false, default: ""
-      t.string :name,               null: false, default: "" # 追加
-      t.string :profile,            null: false, default: "" # 追加
-      t.string :blog_url,           null: false, default: "" # 追加
+      t.string :name,               null: false, default: ""
+      t.string :profile,            null: false, default: ""
+      t.string :blog_url,           null: false, default: ""
 
       ## Recoverable
       t.string   :reset_password_token
