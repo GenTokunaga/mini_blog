@@ -1,0 +1,9 @@
+%h1 ユーザープロフィール
+%h2
+  = @user.name
+%div
+  = @user.profile
+%div
+  = @user.blog_url
+%div
+  = link_to "戻る", root_path

@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
-  devise_for :users
-  root "posts#index", as: "root"
-  get "/posts/new", to: "posts#new" # トップ画面から登録ボタン押下で動作
-  post "/posts", to: "posts#create" # new.html登録時に動作するルート
+  devise_for :users, controllers: {
+    registrations: 'users/registrations',
+    sessions: 'users/sessions'
+  }
+  
+  resources :users, only: [:show]
+  resources :posts, only: [:index, :new, :create]
+
+  root "posts#index"
 end
