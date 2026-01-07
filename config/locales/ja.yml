@@ -13,3 +13,8 @@ ja:
     messages:
       blank: "入力してください"
       too_long: "%{count}文字以内で入力してください"
+    models:
+      user:
+        attributes:
+          name:
+            invalid: アルファベットのみ(空白なし)で入力してください
