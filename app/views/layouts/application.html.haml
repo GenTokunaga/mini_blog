@@ -16,13 +16,9 @@
     = stylesheet_link_tag :application, "data-turbo-track": "reload"
     = javascript_include_tag :application, "data-turbo-track": "reload", type: "module"
   %body
-    %header
+    %div.container
       - if user_signed_in?
-        %li
-          = button_to "ログアウト", destroy_user_session_path, method: :delete, class: "btn btn-primary"
-      - elsif !devise_controller?
-        %li
-          = link_to "新規登録", new_user_registration_path, class: "btn btn-primary"
-        %li
-          = link_to "ログイン", new_user_session_path, class: "btn btn-primary"
+        %div.d-flex.justify-content-end
+          = link_to "プロフィール", user_path(current_user), class: "btn btn-light m-3"
+          = button_to "ログアウト", destroy_user_session_path, method: :delete, class: "btn btn-primary m-3"
     = yield
