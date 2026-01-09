@@ -20,6 +20,8 @@ gem "kamal", require: false
 gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 gem 'haml-rails', "~> 3.0" # hamlのため追加
+gem 'devise', "~> 4.9" # 認証のため追加
+gem 'devise-i18n', "~> 1.15" # 認証機能日本語化のため追加
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
@@ -31,6 +33,7 @@ end
 
 group :development do
   gem "web-console"
+  gem "html2haml" # haml変換のため追加
 end
 
 group :test do
