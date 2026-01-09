@@ -1,7 +1,12 @@
 class PostsController < ApplicationController
 
   def index
-    @posts = Post.order(created_at: :desc)
+    if user_signed_in?
+      @posts = Post.order(created_at: :desc)
+      render :index
+    else
+      redirect_to new_user_session_path
+    end
   end
 
   def new
@@ -9,7 +14,7 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(post_params)
+    @post = current_user.posts.build(post_params)
     if @post.save
       redirect_to root_path
     else

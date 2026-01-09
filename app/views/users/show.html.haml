@@ -1,0 +1,20 @@
+%h1.text-center.my-4
+  ユーザープロフィール
+%div.container.w-50
+  %div.card.mt-3.p-3
+    %div.card-title.fw-bold
+      = t("attributes.user.name")
+    %div.card-body
+      = @user.name
+  %div.card.mt-3.p-3
+    %div.card-title.fw-bold
+      = t("attributes.user.profile")
+    %div.card-body
+      = @user.profile
+  %div.card.mt-3.p-3
+    %div.card-title.fw-bold
+      = t("attributes.user.blog_url")
+    %div.card-body
+      = @user.blog_url
+  %div.text-center
+    = link_to "戻る", root_path, class: "btn btn-primary m-3"
