@@ -6,31 +6,31 @@
     .field
       = t("attributes.user.name")
       %br/
-      = f.text_field :name, class: "form-control mb-3"
+      = f.text_field :name, class: class_names("form-control mb-3")
     .field
       = t("attributes.user.profile")
       %br/
-      = f.text_field :profile, class: "form-control mb-3"
+      = f.text_field :profile, class: class_names("form-control mb-3")
     .field
       = t("attributes.user.blog_url")
       %br/
-      = f.text_field :blog_url, class: "form-control mb-3"
+      = f.text_field :blog_url, class: class_names("form-control mb-3")
     .field
       = f.label :email
       %br/
-      = f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control mb-3"
+      = f.email_field :email, autofocus: true, autocomplete: "email", class: class_names("form-control mb-3")
     .field
       = f.label :password
       - if @minimum_password_length
         %em
           (#{@minimum_password_length} characters minimum)
       %br/
-      = f.password_field :password, autocomplete: "new-password", class: "form-control mb-3"
+      = f.password_field :password, autocomplete: "new-password", class: class_names("form-control mb-3")
     .field
       = f.label :password_confirmation
       %br/
-      = f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control mb-3"
+      = f.password_field :password_confirmation, autocomplete: "new-password", class: class_names("form-control mb-3")
     %div.text-center
       .actions
-        = f.submit "アカウント登録", class: "btn btn-primary"
+        = f.submit "アカウント登録", class: class_names("btn btn-primary")
   = render "devise/shared/links"

@@ -21,4 +21,10 @@
         %div.d-flex.justify-content-end
           = link_to "プロフィール", user_path(current_user), class: "btn btn-light m-3"
           = button_to "ログアウト", destroy_user_session_path, method: :delete, class: "btn btn-primary m-3"
+      - elsif !(controller_name == "sessions" && action_name == "new")
+        %div.d-flex.justify-content-end
+          = button_to "ログイン", new_user_session_path, class: "btn btn-primary m-3"
+      - else
+        %div.d-flex.justify-content-end
+          = link_to "ログインせずに利用", root_path, class: "btn btn-secondary m-3"
     = yield

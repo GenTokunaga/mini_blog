@@ -1,13 +1,14 @@
 %h1.text-center.my-4
   全体タイムライン
-%div.text-center
-  = link_to "新規投稿", { action: "new" }, method: :get, class: "btn btn-primary my-4"
+- if user_signed_in?
+  %div.text-center
+    = link_to "新規投稿", new_post_path, class: class_names("btn btn-primary my-4")
 %div.container
   - @posts.each do |post|
     %div.card.mt-3
       %div.card-body
         %div
-          = post.created_at.strftime("%Y/%m/%d %H:%M")
+          = l post.created_at, format: :yyyymmddhhmm
         %div
           = post.content
         %div

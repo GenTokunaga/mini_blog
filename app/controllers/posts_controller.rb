@@ -1,12 +1,8 @@
 class PostsController < ApplicationController
+  skip_before_action :authenticate_user!, only: [:index]
 
   def index
-    if user_signed_in?
-      @posts = Post.order(created_at: :desc)
-      render :index
-    else
-      redirect_to new_user_session_path
-    end
+    @posts = Post.order(created_at: :desc)
   end
 
   def new
@@ -24,7 +20,7 @@ class PostsController < ApplicationController
 
   private
     def post_params
-      params.require(:post).permit(:content)
+      params.expect(post: [:content])
     end
 
 end
