@@ -6,5 +6,7 @@ class User < ApplicationRecord
 
   has_many :posts
   validates :name, presence: true, format: { with: /\A[a-zA-Z]+\z/ }, length: { maximum: 20 }
+  validates :email, presence: true
+  validates :password, presence: true
   validates :profile, length: { maximum: 200 }
 end

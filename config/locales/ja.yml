@@ -1,23 +1,38 @@
 ja:
-  models:
-    post: "投稿"
-    user: "ユーザー"
-  attributes:
-    post:
-      content: "内容"
-    user:
-      name: "ユーザー名"
-      profile: "プロフィール"
-      blog_url: "ブログURL"
   time:
     formats:
       yyyymmddhhmm: "%Y/%m/%d %H:%M"
-  errors:
-    messages:
-      blank: "入力してください"
-      too_long: "%{count}文字以内で入力してください"
+  activerecord:
     models:
+      user: "ユーザー"
+      post: "投稿"
+    attributes:
       user:
-        attributes:
-          name:
-            invalid: アルファベットのみ(空白なし)で入力してください
+        name: "ユーザー名"
+        email: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード(確認用)"
+        profile: "プロフィール"
+        blog_url: "ブログURL"
+      post:
+        content: "投稿内容"
+    errors:
+      models:
+        user:
+          attributes:
+            name:
+              invalid: "英数字のみ使用できます"
+  simple_form:
+    labels:
+      user:
+        name: "ユーザー名"
+        email: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード(確認用)"
+        profile: "プロフィール"
+        blog_url: "ブログURL"
+      post:
+        content: "投稿内容"
+    placeholders:
+      post:
+        content: 'いま何してる？'

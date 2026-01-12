@@ -1,14 +1,6 @@
 %div.container
-  = form_with model: @post do |form|
-    %div.m-3
-      = form.text_area :content, 
-        class: class_names("form-control", "is-invalid": @post.errors[:content].any?), 
-        rows: 4,
-        placeholder: "いま何してる？"
-
-      - if @post.errors[:content].any?
-        %div.text-danger
-          = @post.errors[:content].first
+  = simple_form_for @post do |f|
+    = f.input :content, as: "text"
     %div.d-flex.justify-content-center
       = link_to "戻る", root_path, class: class_names("btn btn-secondary m-3")
-      = form.submit "投稿", class: class_names("btn btn-primary m-3")
+      = f.button :submit, "投稿", class: class_names("btn-primary m-3")

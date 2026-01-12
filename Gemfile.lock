@@ -1,3 +1,18 @@
+GIT
+  remote: https://github.com/SonicGarden/sgcop.git
+  revision: 40fe0cd97cdd3a59aba3af6d6612dbef3bdcea8d
+  branch: main
+  specs:
+    sgcop (1.26.2)
+      rubocop (~> 1.82.0)
+      rubocop-capybara (~> 2.22.0)
+      rubocop-factory_bot (~> 2.28.0)
+      rubocop-performance (~> 1.26.0)
+      rubocop-rails (~> 2.34.2)
+      rubocop-rake (~> 0.7.1)
+      rubocop-rspec (~> 3.9.0)
+      rubocop-rspec_rails (~> 2.32.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -325,6 +340,12 @@ GEM
     rubocop-ast (1.49.0)
       parser (>= 3.3.7.2)
       prism (~> 1.7)
+    rubocop-capybara (2.22.1)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.72, >= 1.72.1)
+    rubocop-factory_bot (2.28.0)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.72, >= 1.72.1)
     rubocop-performance (1.26.1)
       lint_roller (~> 1.1)
       rubocop (>= 1.75.0, < 2.0)
@@ -335,10 +356,16 @@ GEM
       rack (>= 1.1)
       rubocop (>= 1.75.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
-    rubocop-rails-omakase (1.1.0)
-      rubocop (>= 1.72)
-      rubocop-performance (>= 1.24)
-      rubocop-rails (>= 2.30)
+    rubocop-rake (0.7.1)
+      lint_roller (~> 1.1)
+      rubocop (>= 1.72.1)
+    rubocop-rspec (3.9.0)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.81)
+    rubocop-rspec_rails (2.32.0)
+      lint_roller (~> 1.1)
+      rubocop (~> 1.72, >= 1.72.1)
+      rubocop-rspec (~> 3.5)
     ruby-progressbar (1.13.0)
     ruby-vips (2.3.0)
       ffi (~> 1.12)
@@ -348,6 +375,9 @@ GEM
       sexp_processor (~> 4.16)
     securerandom (0.4.1)
     sexp_processor (4.17.5)
+    simple_form (5.4.1)
+      actionpack (>= 7.0)
+      activemodel (>= 7.0)
     simplecov (0.22.0)
       docile (~> 1.1)
       simplecov-html (~> 0.11)
@@ -428,7 +458,7 @@ DEPENDENCIES
   cssbundling-rails
   debug
   devise (~> 4.9)
-  devise-i18n
+  devise-i18n (~> 1.15)
   haml-rails (~> 3.0)
   html2haml
   image_processing (~> 1.2)
@@ -440,7 +470,8 @@ DEPENDENCIES
   puma (>= 5.0)
   rails (~> 8.1.1)
   rspec-rails (~> 8.0)
-  rubocop-rails-omakase
+  sgcop!
+  simple_form (~> 5.4)
   simplecov (~> 0.0)
   solid_cable
   solid_cache

@@ -22,12 +22,13 @@ gem "image_processing", "~> 1.2"
 gem 'haml-rails', "~> 3.0" # hamlのため追加
 gem 'devise', "~> 4.9" # 認証のため追加
 gem 'devise-i18n', "~> 1.15" # 認証機能日本語化のため追加
+gem 'simple_form', '~> 5.4' # フォームの入力を簡素化するため追加
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
   gem "bundler-audit", require: false
   gem "brakeman", require: false
-  gem "rubocop-rails-omakase", require: false
+  gem 'sgcop', github: 'SonicGarden/sgcop', branch: 'main' # sgcop準拠のため追加
   gem "rspec-rails", "~> 8.0" # rpecのため追加
 end
 
