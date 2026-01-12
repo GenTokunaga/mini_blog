@@ -2,10 +2,7 @@
   = form_with model: @post do |form|
     %div.m-3
       = form.text_area :content, 
-        class: class_names(
-          "form-control",
-          "is-invalid": @post.errors[:content].any?
-        ), 
+        class: class_names("form-control", "is-invalid": @post.errors[:content].any?), 
         rows: 4,
         placeholder: "いま何してる？"
 
