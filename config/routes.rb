@@ -1,11 +1,12 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: {
+    # TODO: 今は何を使っているかを明示するために記載。のちに削除
     registrations: 'users/registrations',
     sessions: 'users/sessions'
   }
   
-  resources :users, only: [:show]
-  resources :posts, only: [:index, :new, :create]
-
   root "posts#index"
+
+  resources :users, only: %i[show]
+  resources :posts, only: %i[index new create]
 end

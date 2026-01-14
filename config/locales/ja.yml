@@ -1,7 +1,7 @@
 ja:
   time:
     formats:
-      yyyymmddhhmm: "%Y/%m/%d %H:%M"
+      default: "%Y/%m/%d %H:%M"
   activerecord:
     models:
       user: "ユーザー"
