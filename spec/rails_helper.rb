@@ -73,4 +73,11 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
+
+  config.after(:each, type: :system) do |test|
+    next unless test.exception
+    save_path = Rails.root.join("tmp/capybara")
+    FileUtils.mkdir_p(save_path)
+    save_page(save_path.join("#{test.full_description}.html"))
+  end
 end

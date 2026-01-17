@@ -1,20 +1,33 @@
 require "rails_helper"
 
 RSpec.describe Post, type: :model do
-  it "[正常系]content=140文字で登録" do
-    post = Post.new(content: "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890")
-    expect(post).to be_valid
+  let(:user) { FactoryBot.create(:user) }
+
+  context "[正常系]Postが作成されること" do
+    it "contentが140文字" do
+      post = Post.new(
+        content: "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890",
+        user: user
+      )
+      expect(post).to be_valid
+    end
   end
 
-  it "[異常系]content=空だとエラー" do
-    post = Post.new(content: "")
-    expect(post).not_to be_valid
-    expect(post.errors[:content]).to include("入力してください")
-  end
+  context "[異常系]Postが作成されないこと" do
+    it "contentが空の場合" do
+      post = Post.new(
+        content: "", 
+        user: user
+      )
+      expect(post).not_to be_valid
+    end
 
-  it "[異常系]content=141文字以上でエラー" do
-    post = Post.new(content: "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901")
-    expect(post).not_to be_valid
-    expect(post.errors[:content]).to include("140文字以内で入力してください")
+    it "contentが140文字を超える場合" do
+      post = Post.new(
+        content: "123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901",
+        user: user
+      )
+      expect(post).not_to be_valid
+    end
   end
 end

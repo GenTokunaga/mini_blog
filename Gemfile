@@ -27,7 +27,6 @@ group :development, :test do
   gem "bundler-audit", require: false
   gem "brakeman", require: false
   gem 'sgcop', github: 'SonicGarden/sgcop', branch: 'main' # sgcop準拠のため追加
-  gem "rspec-rails" # rpecのため追加
 end
 
 group :development do
@@ -36,5 +35,10 @@ group :development do
 end
 
 group :test do
-  gem "simplecov", require: false # rpecカバレッジ取得のため追加
+  gem 'capybara' # システムテストのために追加
+  gem "rspec-rails" # テストのため追加
+  gem "factory_bot_rails" # テストのため追加
+  gem 'faker' # テストのため追加
+  gem 'selenium-webdriver' # テストのため追加
+  gem "simplecov", require: false # テストカバレッジ取得のため追加
 end
