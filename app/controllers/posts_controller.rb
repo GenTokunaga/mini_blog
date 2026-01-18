@@ -2,7 +2,16 @@ class PostsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[index]
 
   def index
-    @posts = Post.order(created_at: :desc)
+    @tab = params[:tab]
+
+    @posts =
+      if @tab == "follow" && user_signed_in?
+        Post.by_followings_of(current_user)
+      else
+        Post.all
+      end
+
+    @posts = @posts.recent
   end
 
   def new
@@ -10,8 +19,7 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = current_user.posts.build(post_params)
-    if @post.save
+    if current_user.post(post_params[:content])
       redirect_to root_path
     else
       render :new, status: :unprocessable_entity
@@ -19,8 +27,8 @@ class PostsController < ApplicationController
   end
 
   private
-    def post_params
-      params.expect(post: [:content])
-    end
 
+  def post_params
+    params.expect(post: [:content])
+  end
 end

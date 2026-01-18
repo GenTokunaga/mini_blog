@@ -1,9 +1,17 @@
-%h1.text-center.my-4
+%h1.text-center.my-3
   全体タイムライン
-- if user_signed_in?
-  %div.text-center
-    = link_to "新規投稿", new_post_path, class: class_names("btn btn-primary my-4")
 %div.container
+  - if user_signed_in?
+    %div.text-center
+      = link_to "新規投稿", new_post_path, class: class_names("btn btn-primary my-3")
+  %div.d-flex.justify-content-center.gap-2.my-3
+    = link_to "全体",
+      root_path,
+      class: class_names("btn me-2",params[:tab].blank? ? "btn-primary" : "btn-outline-primary", "flex-fill")
+    - if user_signed_in?
+      = link_to "フォロー中",
+        root_path(tab: "follow"),
+        class: class_names("btn", params[:tab] == "follow" ? "btn-primary" : "btn-outline-primary", "flex-fill")
   - @posts.each do |post|
     %div.card.mt-3
       %div.card-body
