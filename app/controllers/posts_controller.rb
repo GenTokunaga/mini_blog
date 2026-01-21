@@ -5,8 +5,8 @@ class PostsController < ApplicationController
     @tab = params[:tab]
 
     @posts =
-      if @tab == "follow" && user_signed_in?
-        Post.by_followings_of(current_user)
+      if @tab == 'follow' && user_signed_in?
+        Post.by_following_users_of(current_user)
       else
         Post.all
       end
@@ -22,7 +22,7 @@ class PostsController < ApplicationController
     if current_user.post(post_params[:content])
       redirect_to root_path
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 

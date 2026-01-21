@@ -1,11 +1,10 @@
 class FollowsController < ApplicationController
-
   def create
     target_user = User.find(follow_params)
     if current_user.follow(target_user)
       redirect_to user_path(target_user)
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -14,7 +13,7 @@ class FollowsController < ApplicationController
     if current_user.unfollow(target_user)
       redirect_to user_path(target_user)
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 

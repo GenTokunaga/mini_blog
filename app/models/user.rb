@@ -3,10 +3,10 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :trackable, :validatable
 
   has_many :posts, dependent: :destroy
-  has_many :active_follows, class_name: "Follow", foreign_key: :follower_id, dependent: :destroy
-  has_many :followings, through: :active_follows, source: :followed
-  has_many :passive_follows, class_name: "Follow", foreign_key: :followed_id, dependent: :destroy
-  has_many :followers, through: :passive_follows, source: :follower
+  has_many :following_relationships, class_name: 'Follow', foreign_key: :follower_id, inverse_of: :follower, dependent: :destroy
+  has_many :following_users, through: :following_relationships, source: :followed
+  has_many :follower_relationships, class_name: 'Follow', foreign_key: :followed_id, inverse_of: :followed, dependent: :destroy
+  has_many :follower_users, through: :follower_relationships, source: :follower
 
   validates :name, presence: true, format: { with: /\A[a-zA-Z]+\z/ }, length: { maximum: 20 }
   validates :email, presence: true
@@ -19,14 +19,15 @@ class User < ApplicationRecord
 
   def follow(user)
     return false if user == self
-    active_follows.find_or_create_by!(followed: user)
+
+    following_relationships.find_or_create_by!(followed: user)
   end
 
   def unfollow(user)
-    active_follows.find_by!(followed: user.id)&.destroy
+    following_relationships.find_by!(followed: user.id)&.destroy
   end
 
   def following?(user)
-    followings.exists?(user.id)
+    following_users.exists?(user.id)
   end
 end
