@@ -81,7 +81,7 @@ GEM
     bcrypt_pbkdf (1.1.2)
     bigdecimal (4.0.1)
     bindex (0.8.1)
-    bootsnap (1.20.1)
+    bootsnap (1.21.1)
       msgpack (~> 1.2)
     brakeman (7.1.2)
       racc
@@ -428,7 +428,7 @@ DEPENDENCIES
   cssbundling-rails
   debug
   devise (~> 4.9)
-  devise-i18n
+  devise-i18n (~> 1.15)
   haml-rails (~> 3.0)
   html2haml
   image_processing (~> 1.2)
