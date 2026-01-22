@@ -6,9 +6,9 @@ class PostsController < ApplicationController
 
     @posts =
       if @tab == 'follow' && user_signed_in?
-        Post.by_following_users_of(current_user)
+        Post.by_following_users_of(current_user).preload(:user)
       else
-        Post.all
+        Post.preload(:user)
       end
 
     @posts = @posts.recent
