@@ -3,6 +3,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :trackable, :validatable
 
   has_many :posts, dependent: :destroy
+  has_many :likes, dependent: :destroy
   has_many :following_relationships, class_name: 'Follow', foreign_key: :follower_id, inverse_of: :follower, dependent: :destroy
   has_many :following_users, through: :following_relationships, source: :followed
   has_many :follower_relationships, class_name: 'Follow', foreign_key: :followed_id, inverse_of: :followed, dependent: :destroy
