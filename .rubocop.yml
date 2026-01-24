@@ -1,2 +1,11 @@
 inherit_gem:
   sgcop: rails/rubocop.yml
+
+Bundler/OrderedGems:
+  Enabled: false
+
+Style/StringLiterals:
+  Enabled: false
+
+Bundler/GemComment:
+  Enabled: false
