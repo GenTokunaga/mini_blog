@@ -8,7 +8,8 @@ Rails.application.routes.draw do
   root 'posts#index'
 
   resources :users, only: %i[show]
-  resources :posts, only: %i[index new create]
   resources :follows, only: %i[create destroy]
-  resources :likes, only: %i[create destroy]
+  resources :posts, only: %i[index new create] do
+    resources :likes, only: %i[index create destroy]
+  end
 end

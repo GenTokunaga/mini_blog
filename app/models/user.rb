@@ -21,11 +21,11 @@ class User < ApplicationRecord
   def follow(user)
     return false if user == self
 
-    following_relationships.find_or_create_by!(followed: user)
+    following_relationships.create!(followed: user)
   end
 
   def unfollow(user)
-    following_relationships.find_by!(followed: user.id)&.destroy
+    following_relationships.find_by(followed: user)&.destroy
   end
 
   def following?(user)
