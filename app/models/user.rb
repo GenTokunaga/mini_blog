@@ -1,6 +1,6 @@
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :trackable, :validatable
+         :rememberable, :trackable, :validatable
 
   has_many :posts, dependent: :destroy
   has_many :likes, dependent: :destroy
@@ -13,10 +13,6 @@ class User < ApplicationRecord
   validates :email, presence: true
   validates :password, presence: true
   validates :profile, length: { maximum: 200 }
-
-  def post(content)
-    posts.create!(content: content)
-  end
 
   def follow(user)
     return false if user == self

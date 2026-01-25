@@ -6,9 +6,9 @@ class PostsController < ApplicationController
 
     @posts =
       if @tab == 'follow' && user_signed_in?
-        Post.by_following_users_of(current_user).preload(:user)
+        Post.by_following_users(current_user).preload(:user, :likes, comments: :user)
       else
-        Post.preload(:user)
+        Post.preload(:user, :likes, comments: :user)
       end
 
     @posts = @posts.recent
@@ -19,7 +19,8 @@ class PostsController < ApplicationController
   end
 
   def create
-    if current_user.post(post_params[:content])
+    @post = Post.new(user: current_user, content: post_params[:content])
+    if @post.save
       redirect_to root_path
     else
       render :new, status: :unprocessable_content

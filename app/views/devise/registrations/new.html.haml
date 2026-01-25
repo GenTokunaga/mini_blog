@@ -1,6 +1,6 @@
 %h1.text-center.my-4
   新規アカウント登録
-%div.container.w-50
+%div.container{ style: "max-width: 640px;" }
   = simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f|
     = f.input :name, autofocus: true
     = f.input :profile

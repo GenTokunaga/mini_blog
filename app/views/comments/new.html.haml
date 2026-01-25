@@ -1,0 +1,6 @@
+%div.container{ style: "max-width: 640px;" }
+  = simple_form_for @comment, url: post_comments_path(@target_post) do |f|
+    = f.input :content, as: "text"
+    %div.d-flex.justify-content-center
+      = link_to "戻る", root_path, class: class_names("btn btn-secondary m-3")
+      = f.button :submit, "コメント", class: class_names("btn-primary m-3")

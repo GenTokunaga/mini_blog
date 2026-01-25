@@ -1,6 +1,6 @@
 %h1.text-center.my-3
   全体タイムライン
-%div.container.mx-auto{ style: "max-width: 640px;" }
+%div.container{ style: "max-width: 640px;" }
   - if user_signed_in?
     %div.text-center
       = link_to "新規投稿", new_post_path, class: class_names("btn btn-primary my-3")
@@ -12,17 +12,18 @@
   - @posts.each do |post|
     %div.card.mt-3
       %div.card-body.p-3
-        %div.card-title.d-flex.justify-content-between
+        %div.d-flex.justify-content-between
           %div.fw-bold
             = link_to post.user.name, user_path(post.user)
           %div.text-muted.small
             = l post.created_at
-        %div.d-flex.justify-content-center.fs-4
+        %div.d-flex.justify-content-center.fs-4.mt-3
           = post.content
-        %div.d-flex.justify-content-center.gap-5.text-muted
+        %div.d-flex.justify-content-center.gap-5.mt-3
           %div
-            %i.bi.bi-chat
-            %span comment
+            = link_to new_post_comment_path(post),
+              class: class_names("text-decoration-none text-muted") do
+              %i.bi.bi-chat
           %div
             - if like = post.liked_by(current_user)
               = link_to post_like_path(post, like),
@@ -37,6 +38,16 @@
             - if post.likes_count.positive?
               = link_to post_likes_path(post),
                 class: class_names("text-decoration-none text-muted") do
-                %span= post.likes_count
+                %span.text-muted= post.likes_count
             - else
               %span.text-muted 0
+    - post.comments.each do |comment|
+      %div.card.mt-1.ms-5
+        %div.card-body.p-3
+          %div.d-flex.justify-content-between
+            %div.fw-bold
+              = link_to comment.user.name, user_path(comment.user)
+            %div.text-muted.small
+              = l comment.created_at
+          %div.d-flex.justify-content-center.fs-5.mt-1
+            = comment.content
