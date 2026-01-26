@@ -17,8 +17,14 @@
             = link_to post.user.name, user_path(post.user)
           %div.text-muted.small
             = l post.created_at
-        %div.d-flex.justify-content-center.fs-4.mt-3
-          = post.content
+        %div.mt-3
+          %div.fs-5.text-center
+            = post.content
+            - if post.image.attached?
+              %div.d-flex.justify-content-center.mt-2
+                = link_to url_for(post.image), target: "_blank",
+                  data: { testid: "image-#{post.id}" } do
+                  = image_tag post.image.variant(:thumb)
         %div.d-flex.justify-content-center.gap-5.mt-3
           %div
             = link_to new_post_comment_path(post),

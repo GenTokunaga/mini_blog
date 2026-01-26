@@ -36,6 +36,7 @@ ja:
         blog_url: "ブログURL"
       post:
         content: "投稿内容"
+        image: "画像"
       comment:
         content: "投稿内容"
     placeholders:

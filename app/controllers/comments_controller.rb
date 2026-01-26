@@ -22,6 +22,6 @@ class CommentsController < ApplicationController
   end
 
   def comment_params
-    params.expect(comment: [:content])
+    params.expect(comment: %i[content])
   end
 end

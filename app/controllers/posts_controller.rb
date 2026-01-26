@@ -4,11 +4,13 @@ class PostsController < ApplicationController
   def index
     @tab = params[:tab]
 
+    scope = Post.with_attached_image.preload(:user, :likes, comments: :user)
+
     @posts =
       if @tab == 'follow' && user_signed_in?
-        Post.by_following_users(current_user).preload(:user, :likes, comments: :user)
+        scope.by_following_users(current_user)
       else
-        Post.preload(:user, :likes, comments: :user)
+        scope
       end
 
     @posts = @posts.recent
@@ -19,7 +21,7 @@ class PostsController < ApplicationController
   end
 
   def create
-    @post = Post.new(user: current_user, content: post_params[:content])
+    @post = current_user.posts.new(post_params)
     if @post.save
       redirect_to root_path
     else
@@ -30,6 +32,6 @@ class PostsController < ApplicationController
   private
 
   def post_params
-    params.expect(post: [:content])
+    params.expect(post: %i[content image])
   end
 end

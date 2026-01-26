@@ -1,6 +1,7 @@
 %div.container{ style: "max-width: 640px;" }
   = simple_form_for @post do |f|
     = f.input :content, as: "text"
+    = f.input :image, as: "file"
     %div.d-flex.justify-content-center
       = link_to "戻る", root_path, class: class_names("btn btn-secondary m-3")
       = f.button :submit, "投稿", class: class_names("btn-primary m-3")
