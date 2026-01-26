@@ -40,6 +40,5 @@ group :test do
   gem 'rspec-rails' # テストのため追加
   gem 'factory_bot_rails' # テストのため追加
   gem 'faker' # テストのため追加
-  gem 'selenium-webdriver' # テストのため追加
   gem 'simplecov', require: false # テストカバレッジ取得のため追加
 end
