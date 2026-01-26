@@ -22,21 +22,23 @@
         %div.d-flex.justify-content-center.gap-5.mt-3
           %div
             = link_to new_post_comment_path(post),
+              data: { testid: "comment-icon-#{post.id}" },
               class: class_names("text-decoration-none text-muted") do
               %i.bi.bi-chat
-          %div
-            - if like = post.liked_by(current_user)
+          %div{ data: { testid: "like-block" } }
+            - if user_signed_in? && like = post.liked_by(current_user)
               = link_to post_like_path(post, like),
-                data: { turbo_method: :delete },
+                data: { turbo_method: :delete, testid: "like-icon-#{post.id}" },
                 class: class_names("text-decoration-none text-danger") do
                 %i.bi.bi-heart-fill
             - else
               = link_to post_likes_path(post), 
-                data: { turbo_method: :post },
+                data: { turbo_method: :post, testid: "like-icon-#{post.id}"},
                 class: class_names("text-decoration-none text-muted") do
                 %i.bi.bi-heart
             - if post.likes_count.positive?
               = link_to post_likes_path(post),
+                data: { testid: "like-count-#{post.id}" },
                 class: class_names("text-decoration-none text-muted") do
                 %span.text-muted= post.likes_count
             - else
