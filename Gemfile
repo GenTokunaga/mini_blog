@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 # rails new mini_blog -d postgresql -c bootstrap -T -j esbuild
 # 上記コマンドでデフォルトインしたもの以外にコメント付与すること
-gem 'rails', '~> 8.1.1'
+gem 'rails', '~> 8.1'
 gem 'propshaft'
 gem 'pg', '~> 1.1'
 gem 'puma', '>= 5.0'
