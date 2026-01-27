@@ -36,10 +36,6 @@ RSpec.describe '003_logout_spec', type: :system do
     # ログアウト
     click_button 'ログアウト'
 
-    # ログイン
-    expect(page).to have_current_path('/users/sign_in')
-    click_link 'ログインせずに利用'
-
     # 全体タイムラインの妥当性確認
     expect(page).to have_current_path('/')
     expect(page).not_to have_link('プロフィール')

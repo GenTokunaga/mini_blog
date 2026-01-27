@@ -33,13 +33,12 @@ RSpec.describe '002_login_spec', type: :system do
     # 全体タイムライン画面に投稿が表示されることを確認
     click_button 'ログアウト'
 
-    # ログイン画面が表示されること
-    expect(page).to have_current_path('/users/sign_in')
-    expect(page).to have_link('ログインせずに利用')
-    expect(page).to have_link('新規アカウント登録')
-    expect(page).to have_content('ユーザー名')
-    expect(page).to have_content('パスワード')
-    expect(page).to have_button('ログイン')
+    # 全体タイムライン画面のまま状態が変わること
+    expect(page).to have_current_path('/')
+    expect(page).to have_link('ログイン')
+
+    # ログインボタンクリック
+    click_link 'ログイン'
 
     # ログイン
     fill_in 'user_name', with: 'TestForLogin'

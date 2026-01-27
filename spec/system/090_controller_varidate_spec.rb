@@ -49,6 +49,8 @@ RSpec.describe '090_controller_varidate_spec', type: :system do
     click_button 'ログアウト'
 
     # 新規アカウント登録へ遷移
+    expect(page).to have_current_path('/')
+    click_link 'ログイン'
     expect(page).to have_current_path('/users/sign_in')
     click_link '新規アカウント登録'
 
@@ -72,6 +74,8 @@ RSpec.describe '090_controller_varidate_spec', type: :system do
     click_button 'ログアウト'
 
     # コメントする側でログイン
+    expect(page).to have_current_path('/')
+    click_link 'ログイン'
     expect(page).to have_current_path('/users/sign_in')
     fill_in 'user_name', with: 'CommentUser'
     fill_in 'user_password', with: '123456'

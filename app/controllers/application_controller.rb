@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:email, :profile, :blog_url])
+    devise_parameter_sanitizer.permit(:sign_in, keys: %i[name])
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[email profile blog_url])
   end
 end

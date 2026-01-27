@@ -28,4 +28,5 @@ Rails.application.configure do
   config.assets.quiet = true
   config.action_view.annotate_rendered_view_with_filenames = true
   config.action_controller.raise_on_missing_callback_actions = true
+  config.action_controller.action_on_unpermitted_parameters=:raise # StrongParameter設定忘れ発見のため追記
 end

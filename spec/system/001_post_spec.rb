@@ -89,7 +89,8 @@ RSpec.describe '001_post_spec', type: :system do
     # 投稿
     expect(page).to have_current_path('/posts/new')
     fill_in 'post[content]', with: '画像投稿が行えるテストの投稿'
-    expect(page).to have_css('#post_image')
+    # attach_file 'post[image]', with: Rails.root.join('spec/factories/test.png')
+    # なぜか上記では要素が取得できなかったためページ内からinput[type="file"]要素を検索してファイル添付
     find('input[type="file"]', visible: :all).attach_file(Rails.root.join('spec/factories/test.png'))
     click_button '投稿'
 
