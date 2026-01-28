@@ -4,15 +4,11 @@ class DeviseCreateUsers < ActiveRecord::Migration[8.1]
   def change
     create_table :users do |t|
       ## Database authenticatable
-      t.string :email,              null: false, default: ""
-      t.string :encrypted_password, null: false, default: ""
-      t.string :name,               null: false, default: ""
-      t.string :profile,            null: false, default: ""
-      t.string :blog_url,           null: false, default: ""
-
-      ## Recoverable
-      t.string   :reset_password_token
-      t.datetime :reset_password_sent_at
+      t.string :email,              null: false, default: ''
+      t.string :encrypted_password, null: false, default: ''
+      t.string :name,               null: false, default: ''
+      t.string :profile,            null: false, default: ''
+      t.string :blog_url,           null: false, default: ''
 
       ## Rememberable
       t.datetime :remember_created_at
@@ -29,6 +25,5 @@ class DeviseCreateUsers < ActiveRecord::Migration[8.1]
 
     add_index :users, :name,                 unique: true
     add_index :users, :email,                unique: true
-    add_index :users, :reset_password_token, unique: true
   end
 end
