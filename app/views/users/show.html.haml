@@ -1,19 +1,30 @@
 %h1.text-center.my-4
   ユーザープロフィール
 %div.container.w-50
+  %div.text-center.my-3
+    - if current_user != @user
+      - if current_user.following?(@user)
+        = button_to "フォロー中",
+          follow_path(followed_id: @user.id),
+          method: :delete,
+          class: "btn btn-primary"
+      - else
+        = button_to "フォローする",
+          follows_path(followed_id: @user.id),
+          class: "btn btn-secondary"
   %div.card.mt-3.p-3
     %div.card-title.fw-bold
-      = t("attributes.user.name")
+      = t("activerecord.attributes.user.name")
     %div.card-body
       = @user.name
   %div.card.mt-3.p-3
     %div.card-title.fw-bold
-      = t("attributes.user.profile")
+      = t("activerecord.attributes.user.profile")
     %div.card-body
       = @user.profile
   %div.card.mt-3.p-3
     %div.card-title.fw-bold
-      = t("attributes.user.blog_url")
+      = t("activerecord.attributes.user.blog_url")
     %div.card-body
       = @user.blog_url
   %div.text-center

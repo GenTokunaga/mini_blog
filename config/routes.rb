@@ -1,11 +1,12 @@
 Rails.application.routes.draw do
-  devise_for :users, controllers: {
-    registrations: 'users/registrations',
-    sessions: 'users/sessions'
-  }
-  
-  resources :users, only: [:show]
-  resources :posts, only: [:index, :new, :create]
+  devise_for :users
 
-  root "posts#index"
+  root 'posts#index'
+
+  resources :users, only: %i[show]
+  resources :follows, only: %i[create destroy]
+  resources :posts, only: %i[index new create] do
+    resources :likes, only: %i[index create destroy]
+    resources :comments, only: %i[new create]
+  end
 end

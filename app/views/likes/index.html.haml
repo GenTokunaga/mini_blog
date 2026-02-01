@@ -1,0 +1,9 @@
+%h1.text-center.my-3
+  いいねしたユーザー
+%div.container{ style: "max-width: 640px;" }
+  - @users.each do |user|
+    %div.card.mb-2
+      .card-body.d-flex.align-items-center
+        %strong= user.name
+  %div.text-center
+    = link_to "戻る", root_path, class: "btn btn-primary m-3"

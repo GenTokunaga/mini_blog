@@ -1,20 +1,8 @@
 %h1.text-center.my-4
   ログイン
-%div.container.w-50
-  = form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
-    .field
-      = t("attributes.user.name")
-      %br/
-      = f.text_field :name, autofocus: true, class: "form-control mb-3"
-    .field
-      = f.label :password
-      %br/
-      = f.password_field :password, autocomplete: "current-password", class: "form-control mb-3"
-    - if devise_mapping.rememberable?
-      .field
-        = f.check_box :remember_me, class: "form-check-input"
-        = f.label :remember_me
+%div.container{ style: "max-width: 640px;" }
+  = simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
+    = f.input :name, autofocus: true
+    = f.input :password
     %div.text-center
-      .actions
-        = f.submit "ログイン", class: "btn btn-primary"
-  = render "devise/shared/links"
+      = f.button :submit, "ログイン", class: class_names("btn-primary")
