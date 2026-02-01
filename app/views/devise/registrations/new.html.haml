@@ -5,8 +5,8 @@
     = f.input :name, autofocus: true
     = f.input :profile
     = f.input :blog_url
-    = f.input :email, autocomplete: "email", as: :email
-    = f.input :password, autocomplete: "new-password", as: :password
-    = f.input :password_confirmation, autocomplete: "new-password", as: :password
+    = f.input :email
+    = f.input :password
+    = f.input :password_confirmation
     %div.text-center
       = f.button :submit, "アカウント登録", class: class_names("btn-primary")

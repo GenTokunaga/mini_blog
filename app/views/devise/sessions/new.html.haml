@@ -3,6 +3,6 @@
 %div.container{ style: "max-width: 640px;" }
   = simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f|
     = f.input :name, autofocus: true
-    = f.input :password, autocomplete: "current-password", as: :password
+    = f.input :password
     %div.text-center
       = f.button :submit, "ログイン", class: class_names("btn-primary")
